@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design System: Dark-Mode Architectural Blueprint / Swiss Technical Grid
+   ========================================================================== */
+
+:root {
+  --bg-primary: #040404;
+  --bg-grid: #0E0E0E;
+  --border-hairline: #262626;
+  --border-major: #3E3E3A;
+  --text-primary: #EAEAE6;
+  --text-secondary: #8A8A86;
+  --accent-live: #3B82F6;
+
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --grid-step: 48px;
+}
+
+@theme inline {
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-mono);
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --color-muted-foreground: var(--text-secondary);
+  --color-border: var(--border-hairline);
+  --color-accent-live: var(--accent-live);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border-radius: 0;
+  }
+
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: 16.5px;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      font-size: 17.5px;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.4;
+  }
+}
+
+/* Classic architectural draftboard mode when Matrix Rain is toggled off */
+.draftboard-bg {
+  background-color: #0A0A0A;
+  background-image:
+    linear-gradient(to right, #1D1D1D 1px, transparent 1px),
+    linear-gradient(to bottom, #1D1D1D 1px, transparent 1px),
+    linear-gradient(to right, #131313 1px, transparent 1px),
+    linear-gradient(to bottom, #131313 1px, transparent 1px);
+  background-size: 192px 192px, 192px 192px, 48px 48px, 48px 48px;
+}
+
+/* Crisp hardware TTY block cursor blink */
+@keyframes terminal-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.terminal-cursor {
+  animation: terminal-blink 1.05s steps(1, end) infinite;
+}
