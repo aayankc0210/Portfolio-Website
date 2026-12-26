@@ -51,9 +51,9 @@ export function ProjectDetailPage() {
 
       {/* Project Header */}
       <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_320px] border-b-2 border-[var(--border-major)]">
-        <div className="p-5 sm:p-7 md:py-12 border-b-2 md:border-b-0 md:border-r-2 border-[var(--border-major)] bg-[var(--bg-primary)]/60 space-y-4">
+        <div className="p-4 py-8 sm:p-7 md:py-12 border-b-2 md:border-b-0 md:border-r-2 border-[var(--border-major)] bg-[var(--bg-primary)]/60 space-y-4">
           <StatusBadge status={project.status} prefix="STATUS" />
-          <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.03em] uppercase text-[var(--text-primary)]">
+          <h1 className="font-sans text-[clamp(1.75rem,7vw,3rem)] font-extrabold leading-[1.02] tracking-[-0.03em] uppercase text-[var(--text-primary)]">
             <KineticTextReveal
               text={project.title.split(' ').slice(0, -1).join(' ')}
               splitBy="words"

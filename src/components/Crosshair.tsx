@@ -13,7 +13,7 @@ export function Crosshair({ position }: CrosshairProps) {
   return (
     <span
       aria-hidden="true"
-      className={`pointer-events-none select-none absolute z-20 font-mono text-[11px] leading-none text-[#5E5E58] ${POSITION_CLASSES[position]}`}
+      className={`hidden md:inline pointer-events-none select-none absolute z-20 font-mono text-[11px] leading-none text-[#5E5E58] ${POSITION_CLASSES[position]}`}
     >
       +
     </span>

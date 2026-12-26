@@ -98,7 +98,7 @@ export function App() {
   return (
     <HashRouter>
       <div
-        className={`relative min-h-screen transition-colors duration-300 ${
+        className={`relative min-h-screen overflow-x-clip transition-colors duration-300 ${
           rainEnabled ? 'bg-[var(--bg-primary)]' : 'draftboard-bg'
         }`}
       >

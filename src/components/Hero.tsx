@@ -28,7 +28,7 @@ export function Hero() {
       {/* Left: Staged Kinetic Typography + Env Strip */}
       <div className="relative border-b-2 md:border-b-0 md:border-r-2 border-[var(--border-major)] bg-[var(--bg-primary)]/45 flex flex-col justify-between">
         {/* Top Terminal Strip */}
-        <div className="flex items-center justify-between px-5 sm:px-7 py-3 border-b border-[var(--border-hairline)] bg-[#080808]/80 font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-[var(--text-secondary)]">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 sm:px-7 py-2.5 sm:py-3 border-b border-[var(--border-hairline)] bg-[#080808]/80 font-mono text-[0.65rem] sm:text-[0.6875rem] tracking-[0.1em] sm:tracking-[0.12em] uppercase text-[var(--text-secondary)]">
           <span>
             <span className="text-[var(--text-primary)]">~/PORTFOLIO</span>{' '}
             <span className="text-[#3B82F6]">$</span> WHOAMI
@@ -37,10 +37,10 @@ export function Hero() {
         </div>
 
         {/* Center Main Headline & Intro */}
-        <div className="px-5 py-10 sm:px-7 md:py-14 md:pr-10 flex flex-col justify-center gap-6 flex-1">
+        <div className="px-4 py-8 sm:px-7 md:py-14 md:pr-10 flex flex-col justify-center gap-4 sm:gap-6 flex-1">
           <h1
             id="hero-heading"
-            className="font-sans text-[clamp(2.75rem,5.8vw,5.1rem)] font-extrabold leading-[0.95] tracking-[-0.04em] uppercase text-[var(--text-primary)] max-w-[14ch]"
+            className="font-sans text-[clamp(2rem,8vw,5.1rem)] font-extrabold leading-[0.96] tracking-[-0.04em] uppercase text-[var(--text-primary)] max-w-[14ch]"
           >
             <KineticTextReveal
               text="COMPUTER SCIENCE STUDENT &"
@@ -99,8 +99,8 @@ export function Hero() {
           </motion.p>
         </div>
 
-        {/* Bottom Stack & Environment Readout Strip */}
-        <div className="overflow-hidden border-t border-[var(--border-hairline)]">
+        {/* Bottom Stack & Environment Readout Strip (hidden on mobile) */}
+        <div className="hidden md:block overflow-hidden border-t border-[var(--border-hairline)]">
           <div className="grid grid-cols-1 sm:grid-cols-3 -mr-px -mb-px">
             {ENV_STRIP.map((cell, idx) => (
               <motion.div
@@ -112,7 +112,7 @@ export function Hero() {
                   delay: 1.05 + idx * 0.07,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="px-5 sm:px-6 py-4 border-r border-b border-[var(--border-hairline)] bg-[var(--bg-primary)]/50 hover:bg-[#0D0D0D]/80 transition-colors space-y-1"
+                className="px-4 sm:px-6 py-3 sm:py-4 border-r border-b border-[var(--border-hairline)] bg-[var(--bg-primary)]/50 hover:bg-[#0D0D0D]/80 transition-colors space-y-1"
               >
                 <div className="font-mono text-[0.625rem] tracking-[0.12em] uppercase text-[var(--text-secondary)]">
                   {cell.label}
@@ -128,7 +128,7 @@ export function Hero() {
 
       {/* Right: Framed ASCII Portrait (Kinetic Line-by-Line Reveal) + Metadata Box */}
       <aside
-        className="flex flex-col justify-between gap-4 p-5 sm:p-6 bg-[var(--bg-primary)]/50"
+        className="flex flex-col justify-between gap-4 p-4 sm:p-6 bg-[var(--bg-primary)]/50"
         aria-label="Developer Portrait and Specifications"
       >
         {/* ASCII Art Frame */}
@@ -137,10 +137,10 @@ export function Hero() {
             <span>FIG. 01 // PORTRAIT</span>
             <span>ASCII</span>
           </div>
-          <div className="p-2.5 flex items-center justify-center overflow-hidden">
+          <div className="p-2 sm:p-2.5 flex items-center justify-center overflow-hidden">
             <pre
               aria-hidden="true"
-              className="font-mono text-[3.1px] sm:text-[4.4px] md:text-[4.3px] lg:text-[5.2px] leading-[0.95] tracking-normal text-[var(--text-primary)]/90 select-none whitespace-pre"
+              className="font-mono text-[clamp(2.5px,1.15vw,4.5px)] md:text-[4.3px] lg:text-[5.2px] leading-[0.95] tracking-normal text-[var(--text-primary)]/90 select-none whitespace-pre"
             >
               <KineticTextReveal
                 text={ASCII_PORTRAIT}
