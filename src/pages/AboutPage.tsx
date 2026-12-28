@@ -85,8 +85,8 @@ const SOCIAL_LINKS: SocialLink[] = [
   },
   {
     label: 'EMAIL',
-    handle: 'devakc.1001@gmail.com',
-    href: 'mailto:devakc.1001@gmail.com',
+    handle: 'developer.akc.1001@gmail.com',
+    href: 'mailto:developer.akc.1001@gmail.com',
     icon: <Mail className={ICON_CLASS} aria-hidden="true" />,
   },
   {

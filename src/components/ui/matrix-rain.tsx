@@ -16,15 +16,21 @@ interface MatrixRainProps {
     wordColor?: string
     rareWordColor?: string
     rareWordChance?: number
+    ultraRareWords?: string[]
+    ultraRareWordColor?: string
+    ultraRareWordChance?: number
+    maxActiveUltraWords?: number
     words?: string[]
     transparent?: boolean
 }
+
+type WordTier = "normal" | "rare" | "ultra"
 
 interface ActiveWord {
     text: string
     index: number
     progress: number
-    isRare: boolean
+    tier: WordTier
 }
 
 export function MatrixRain({
@@ -42,6 +48,10 @@ export function MatrixRain({
     wordColor,
     rareWordColor,
     rareWordChance = 0.18,
+    ultraRareWords,
+    ultraRareWordColor,
+    ultraRareWordChance = 0.07,
+    maxActiveUltraWords = 1,
     words,
     transparent = false,
 }: MatrixRainProps) {
@@ -102,6 +112,7 @@ export function MatrixRain({
         // Character set: Katakana + Numbers
         const chars = "ｦｧｨｩｪｫｬｭｮｯｰｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ1234567890"
         const wordList = words?.filter((w) => w.length > 0) ?? []
+        const ultraWordList = ultraRareWords?.filter((w) => w.length > 0) ?? []
 
         let isDark = document.documentElement.classList.contains("dark")
 
@@ -133,6 +144,10 @@ export function MatrixRain({
             }
 
             let activeWordCount = activeWords.reduce((count, w) => (w ? count + 1 : count), 0)
+            let activeUltraCount = activeWords.reduce(
+                (count, w) => (w && w.tier === "ultra" ? count + 1 : count),
+                0
+            )
 
             for (let i = 0; i < drops.length; i++) {
                 const x = i * fontSize
@@ -149,7 +164,10 @@ export function MatrixRain({
                         if (y > 0 && text !== " ") {
                             ctx.save()
                             ctx.font = `700 ${activeWordSize}px 'JetBrains Mono', monospace`
-                            if (currentWord.isRare && rareWordColor) {
+                            if (currentWord.tier === "ultra" && ultraRareWordColor) {
+                                ctx.fillStyle = ultraRareWordColor
+                                ctx.shadowColor = "rgba(225, 29, 72, 0.5)"
+                            } else if (currentWord.tier === "rare" && rareWordColor) {
                                 ctx.fillStyle = rareWordColor
                                 ctx.shadowColor = "rgba(59, 130, 246, 0.45)"
                             } else {
@@ -165,6 +183,9 @@ export function MatrixRain({
                         drops[i]++
 
                         if (currentWord.index >= currentWord.text.length) {
+                            if (currentWord.tier === "ultra") {
+                                activeUltraCount--
+                            }
                             activeWords[i] = null
                             activeWordCount--
                         }
@@ -182,20 +203,42 @@ export function MatrixRain({
                 if (y > 0) {
                     // Scarce phrase spawning (strictly capped at maxActiveWords) in upper 35% of screen
                     if (
-                        wordList.length > 0 &&
+                        (wordList.length > 0 || ultraWordList.length > 0) &&
                         activeWordCount < maxActiveWords &&
                         y < logicalHeight * 0.35 &&
                         Math.random() < 0.008
                     ) {
-                        const chosen = wordList[Math.floor(Math.random() * wordList.length)]
-                        activeWords[i] = {
-                            text: chosen,
-                            index: 0,
-                            progress: 1,
-                            isRare: Boolean(rareWordColor) && Math.random() < rareWordChance,
+                        const roll = Math.random()
+                        let chosen = ""
+                        let tier: WordTier = "normal"
+
+                        if (
+                            ultraWordList.length > 0 &&
+                            ultraRareWordColor &&
+                            activeUltraCount < maxActiveUltraWords &&
+                            roll < ultraRareWordChance
+                        ) {
+                            chosen = ultraWordList[Math.floor(Math.random() * ultraWordList.length)]
+                            tier = "ultra"
+                            activeUltraCount++
+                        } else if (wordList.length > 0) {
+                            chosen = wordList[Math.floor(Math.random() * wordList.length)]
+                            tier =
+                                rareWordColor && roll < ultraRareWordChance + rareWordChance
+                                    ? "rare"
+                                    : "normal"
                         }
-                        activeWordCount++
-                        continue
+
+                        if (chosen) {
+                            activeWords[i] = {
+                                text: chosen,
+                                index: 0,
+                                progress: 1,
+                                tier,
+                            }
+                            activeWordCount++
+                            continue
+                        }
                     }
 
                     const text = chars[Math.floor(Math.random() * chars.length)] || ""
@@ -243,6 +286,10 @@ export function MatrixRain({
         wordColor,
         rareWordColor,
         rareWordChance,
+        ultraRareWords,
+        ultraRareWordColor,
+        ultraRareWordChance,
+        maxActiveUltraWords,
         words,
         width,
         height,

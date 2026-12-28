@@ -12,6 +12,14 @@ import { ProjectDetailPage } from '@/pages/ProjectDetailPage';
 const RAIN_HINT_SEEN_KEY = 'portfolio_rain_hint_seen';
 const RAIN_ENABLED_KEY = 'portfolio_rain_enabled';
 
+const NEPAL_RARE_PHRASES = [
+  'NAMASTE',
+  'NEPAL',
+  'KATHMANDU',
+  'HIMALAYA',
+  'SAGARMATHA',
+];
+
 function getTimeBasedPhrases(): string[] {
   const hour = new Date().getHours();
   const linuxAndDevPhrases = [
@@ -115,6 +123,9 @@ export function App() {
               wordColor="#FFFFFF"
               rareWordColor="#3B82F6"
               rareWordChance={0.18}
+              ultraRareWords={NEPAL_RARE_PHRASES}
+              ultraRareWordColor="#E11D48"
+              ultraRareWordChance={0.04}
               words={rainWords}
               fontSize={15}
               wordFontSize={22}
