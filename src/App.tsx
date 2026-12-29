@@ -122,10 +122,10 @@ export function App() {
               headColor="#C6C6C0"
               wordColor="#FFFFFF"
               rareWordColor="#3B82F6"
-              rareWordChance={0.18}
+              rareWordChance={0.24}
               ultraRareWords={NEPAL_RARE_PHRASES}
               ultraRareWordColor="#E11D48"
-              ultraRareWordChance={0.04}
+              ultraRareWordChance={0.08}
               words={rainWords}
               fontSize={15}
               wordFontSize={22}

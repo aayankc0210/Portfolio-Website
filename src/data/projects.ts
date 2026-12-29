@@ -61,4 +61,24 @@ export const projects: Project[] = [
     stack: ['C++', 'SLINT UI', 'SQLITE3', 'OPENSSL', 'CMAKE'],
     repoUrl: 'https://github.com/aayankc0210/Taalcha',
   },
+  {
+    id: 'lenovo-osd',
+    code: 'PRJ-03',
+    title: 'LENOVO OSD',
+    category: 'SYSTEMS',
+    year: '2026',
+    status: 'COMPLETE',
+    summary:
+      'Lightweight Linux on screen display daemon and CLI for Lenovo laptop hardware toggles with zero external dependencies.',
+    description:
+      'Switching to Linux on my Lenovo Legion meant losing the clean native popups for Fn Lock, camera privacy shutter, RGB keyboard modes, and lock keys. I built Lenovo OSD in pure Python using Linux kernel interfaces so it runs as a tiny user service with native KDE Plasma OSD popups, a simple CLI, and no custom kernel modules required.',
+    thumbnail: './projects/lenovo-osd.jpg',
+    architecture: [
+      'Reads native Linux kernel interfaces including sysfs, evdev button events, and V4L2 camera privacy controls',
+      'Triggers native KDE Plasma OSD popups over D Bus with automatic fallback to notify send on other desktops',
+      'Includes a systemd user daemon and CLI that hot reloads configuration changes without restarting',
+    ],
+    stack: ['PYTHON', 'LINUX', 'D-BUS', 'SYSTEMD', 'EVDEV'],
+    repoUrl: 'https://github.com/aayankc0210/Lenovo-OSD',
+  },
 ];

@@ -216,10 +216,19 @@ export function AboutPage() {
               <span className="text-[var(--text-primary)] font-semibold">
                 DAILY DRIVER // RIG
               </span>
-              <span className="inline-flex items-center gap-1 text-[#4ADE80]">
+              <a
+                href="https://cachyos.org"
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex items-center gap-1 text-[#4ADE80] hover:underline underline-offset-4"
+              >
                 <span className="w-1.5 h-1.5 bg-[#22C55E]" aria-hidden="true" />
                 <span>CACHYOS</span>
-              </span>
+                <ArrowUpRight
+                  className="w-2.5 h-2.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
             </div>
             <dl>
               {SETUP_ROWS.map((row) => (
