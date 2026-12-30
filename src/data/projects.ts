@@ -14,13 +14,13 @@ export interface Project {
   summary: string;
   description?: string;
   thumbnail?: string;
-  architecture: string[];
-  stack: string[];
+  architecture: Array<string>;
+  stack: Array<string>;
   repoUrl?: string;
   liveUrl?: string;
 }
 
-export const projects: Project[] = [
+export const projects: Array<Project> = [
   {
     id: 'ku-student-marketplace',
     code: 'PRJ-01',

@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Grid2x2, X } from 'lucide-react';
 import { useEffect } from 'react';
 
+// Shared duration keeps the auto-dismiss timer synced with the bottom countdown bar.
 const AUTO_DISMISS_MS = 5000;
 
 interface RainHintToastProps {
@@ -16,7 +17,7 @@ export function RainHintToast({
   onDismiss,
 }: RainHintToastProps) {
   useEffect(() => {
-    if (!visible) return;
+    if (!visible) {return;}
 
     const timer = window.setTimeout(() => {
       onDismiss();

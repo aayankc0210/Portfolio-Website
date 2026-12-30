@@ -8,12 +8,12 @@ interface ExperienceItem {
   role: string;
   organization: string;
   details: string;
-  highlights?: string[];
+  highlights?: Array<string>;
   logo?: string;
   monogram?: string;
 }
 
-const EXPERIENCE_ITEMS: ExperienceItem[] = [
+const EXPERIENCE_ITEMS: Array<ExperienceItem> = [
   {
     code: 'EXP-01',
     period: 'PRESENT',

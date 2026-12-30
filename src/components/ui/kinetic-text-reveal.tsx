@@ -1,20 +1,10 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import {
-  motion,
-  useReducedMotion,
-  type Transition,
-  type Variants,
-} from "framer-motion";
-import {
-  forwardRef,
-  useEffect,
-  useImperativeHandle,
-  useMemo,
-  useState,
-  type HTMLAttributes,
-} from "react";
+import { motion, useReducedMotion } from 'framer-motion';
+import type { Transition, Variants } from 'framer-motion';
+import { forwardRef, useEffect, useImperativeHandle, useMemo, useState } from 'react';
+import type { HTMLAttributes } from 'react';
 
 type SplitMode = "words" | "characters" | "lines";
 type RevealDirection = "up" | "down" | "left" | "right";
@@ -69,7 +59,7 @@ interface Segment {
   index: number;
 }
 
-function splitIntoGraphemes(value: string): string[] {
+function splitIntoGraphemes(value: string): Array<string> {
   if (typeof Intl !== "undefined" && "Segmenter" in Intl) {
     const segmenter = new Intl.Segmenter("en", { granularity: "grapheme" });
     return Array.from(segmenter.segment(value), ({ segment }) => segment);
@@ -78,7 +68,7 @@ function splitIntoGraphemes(value: string): string[] {
   return Array.from(value);
 }
 
-function getSegments(text: string, splitBy: SplitMode): Segment[] {
+function getSegments(text: string, splitBy: SplitMode): Array<Segment> {
   let animatedIndex = 0;
 
   if (splitBy === "lines") {
@@ -136,7 +126,7 @@ function getDelay(
   }
 
   if (staggerFrom === "random") {
-    const seeded = Math.abs(Math.sin(index * 12.9898) * 43758.5453) % 1;
+    const seeded = Math.abs(Math.sin(index * 12.9898) * 43_758.5453) % 1;
     return Math.floor(seeded * total) * stagger;
   }
 
@@ -144,9 +134,9 @@ function getDelay(
 }
 
 function getOffset(direction: RevealDirection, distance: number) {
-  if (direction === "down") return { x: 0, y: -distance };
-  if (direction === "left") return { x: distance, y: 0 };
-  if (direction === "right") return { x: -distance, y: 0 };
+  if (direction === "down") {return { x: 0, y: -distance };}
+  if (direction === "left") {return { x: distance, y: 0 };}
+  if (direction === "right") {return { x: -distance, y: 0 };}
   return { x: 0, y: distance };
 }
 
@@ -195,7 +185,7 @@ export const KineticTextReveal = forwardRef<
     }));
 
     useEffect(() => {
-      if (!autoPlay) return;
+      if (!autoPlay) {return;}
 
       const timeout = window.setTimeout(() => {
         setRun((current) => current + 1);

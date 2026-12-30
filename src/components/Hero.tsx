@@ -19,7 +19,7 @@ const ENV_STRIP = [
 export function Hero() {
   return (
     <section
-      className="relative grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_360px] lg:grid-cols-[minmax(0,1fr)_420px] border-b-2 border-[var(--border-major)]"
+      className="relative grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_360px] lg:grid-cols-[minmax(0,1fr)_420px] xl:grid-cols-[minmax(0,1fr)_480px] border-b-2 border-[var(--border-major)]"
       aria-labelledby="hero-heading"
     >
       <Crosshair position="bottom-left" />
@@ -40,7 +40,7 @@ export function Hero() {
         <div className="px-4 py-8 sm:px-7 md:py-14 md:pr-10 flex flex-col justify-center gap-4 sm:gap-6 flex-1">
           <h1
             id="hero-heading"
-            className="font-sans text-[clamp(2rem,8vw,5.1rem)] font-extrabold leading-[0.96] tracking-[-0.04em] uppercase text-[var(--text-primary)] max-w-[14ch]"
+            className="font-sans text-[clamp(2rem,8vw,5.75rem)] font-extrabold leading-[0.96] tracking-[-0.04em] uppercase text-[var(--text-primary)] max-w-[14ch]"
           >
             <KineticTextReveal
               text="COMPUTER SCIENCE STUDENT &"
@@ -52,6 +52,7 @@ export function Hero() {
               blur={false}
               maskClassName="pb-1"
             />{' '}
+            {/* Bind the last word and blinking cursor together so the cursor never orphans onto a new line */}
             <span className="inline-flex items-baseline whitespace-nowrap">
               <KineticTextReveal
                 text="DEVELOPER"
@@ -135,12 +136,13 @@ export function Hero() {
         <div className="border border-[var(--border-hairline)] bg-[var(--bg-primary)]/85 overflow-hidden transition-colors hover:border-[var(--border-major)]">
           <div className="flex items-center justify-between px-3 py-1.5 border-b border-[var(--border-hairline)] bg-[#080808] font-mono text-[0.625rem] tracking-[0.12em] uppercase text-[var(--text-secondary)]">
             <span>FIG. 01 // PORTRAIT</span>
-            <span>ASCII</span>
+            <span>AasciiI</span>
           </div>
           <div className="p-2 sm:p-2.5 flex items-center justify-center overflow-hidden">
+            {/* Explicit px sizing keeps all 113 ASCII columns within the frame even as root rem scales */}
             <pre
               aria-hidden="true"
-              className="font-mono text-[clamp(2.5px,1.15vw,4.5px)] md:text-[4.3px] lg:text-[5.2px] leading-[0.95] tracking-normal text-[var(--text-primary)]/90 select-none whitespace-pre"
+              className="font-mono text-[clamp(2.5px,1.15vw,4.5px)] md:text-[4.3px] lg:text-[5.2px] xl:text-[5.9px] leading-[0.95] tracking-normal text-[var(--text-primary)]/90 select-none whitespace-pre"
             >
               <KineticTextReveal
                 text={ASCII_PORTRAIT}

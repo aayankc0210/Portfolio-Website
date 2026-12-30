@@ -20,7 +20,7 @@ const NEPAL_RARE_PHRASES = [
   'SAGARMATHA',
 ];
 
-function getTimeBasedPhrases(): string[] {
+function getTimeBasedPhrases(): Array<string> {
   const hour = new Date().getHours();
   const linuxAndDevPhrases = [
     'I USE ARCH BTW',
@@ -56,9 +56,9 @@ function getTimeBasedPhrases(): string[] {
 function getInitialRainEnabled(): boolean {
   try {
     const saved = window.localStorage.getItem(RAIN_ENABLED_KEY);
-    if (saved === 'false') return false;
+    if (saved === 'false') {return false;}
   } catch {
-    // Ignore storage errors
+    // Private browsing or blocked storage should fall back to default Matrix mode.
   }
   return true;
 }
@@ -72,7 +72,7 @@ export function App() {
   useEffect(() => {
     try {
       const alreadySeen = window.localStorage.getItem(RAIN_HINT_SEEN_KEY);
-      if (alreadySeen || !rainEnabled) return;
+      if (alreadySeen || !rainEnabled) {return;}
     } catch {
       return;
     }
@@ -104,6 +104,7 @@ export function App() {
   };
 
   return (
+    // HashRouter avoids 404s on direct subpage refreshes when hosted statically on GitHub Pages.
     <HashRouter>
       <div
         className={`relative min-h-screen overflow-x-clip transition-colors duration-300 ${
@@ -141,7 +142,7 @@ export function App() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.45, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 w-full max-w-[1440px] mx-auto md:border-x-2 border-[var(--border-major)]"
+          className="relative z-10 w-full max-w-[1720px] mx-auto md:border-x-2 border-[var(--border-major)]"
         >
           <Header
             rainEnabled={rainEnabled}

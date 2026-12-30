@@ -19,11 +19,12 @@ interface HeaderProps {
 export function Header({ rainEnabled, onSetRain }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  // Lock background scroll and bind Escape while the mobile drawer is open, restoring prior overflow on cleanup.
   useEffect(() => {
-    if (!mobileMenuOpen) return;
+    if (!mobileMenuOpen) {return;}
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileMenuOpen(false);
+      if (e.key === 'Escape') {setMobileMenuOpen(false);}
     };
 
     const previousOverflow = document.body.style.overflow;
@@ -38,6 +39,7 @@ export function Header({ rainEnabled, onSetRain }: HeaderProps) {
 
   return (
     <>
+      {/* 1fr auto 1fr keeps center navigation optically centered regardless of brand vs toggle width */}
       <header className="relative flex items-center justify-between md:grid md:grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] gap-4 lg:gap-6 px-4 sm:px-7 py-3.5 sm:py-[18px] border-b-2 border-[var(--border-major)] bg-[#080808]/85">
         <Crosshair position="bottom-left" />
         <Crosshair position="bottom-right" />

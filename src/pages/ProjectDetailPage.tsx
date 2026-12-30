@@ -42,9 +42,9 @@ export function ProjectDetailPage() {
           <span className="text-[var(--text-primary)] font-semibold">
             {project.code}
           </span>
-          <span>//</span>
+          <span>{'//'}</span>
           <span>{project.category}</span>
-          <span>//</span>
+          <span>{'//'}</span>
           <span>{project.year}</span>
         </div>
       </div>

@@ -52,7 +52,7 @@ interface SocialLink {
 
 const ICON_CLASS = 'w-4 h-4 shrink-0';
 
-const SOCIAL_LINKS: SocialLink[] = [
+const SOCIAL_LINKS: Array<SocialLink> = [
   {
     label: 'GITHUB',
     handle: '@aayankc0210',
@@ -120,7 +120,7 @@ export function AboutPage() {
       <Crosshair position="bottom-right" />
 
       {/* Page Header */}
-      <section className="relative grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_380px] border-b-2 border-[var(--border-major)]">
+      <section className="relative grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_380px] xl:grid-cols-[minmax(0,1fr)_460px] border-b-2 border-[var(--border-major)]">
         <Crosshair position="bottom-left" />
         <Crosshair position="bottom-right" />
 
@@ -294,6 +294,7 @@ export function AboutPage() {
           </span>
         </div>
 
+        {/* Cell borders + negative margin replace gap-px bg-border so cards stay transparent while animating in */}
         <div className="overflow-hidden">
           <div className="grid grid-cols-1 md:grid-cols-3 -mr-px -mb-px">
             {FOCUS_AREAS.map((area, idx) => (

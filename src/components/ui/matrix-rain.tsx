@@ -16,11 +16,11 @@ interface MatrixRainProps {
     wordColor?: string
     rareWordColor?: string
     rareWordChance?: number
-    ultraRareWords?: string[]
+    ultraRareWords?: Array<string>
     ultraRareWordColor?: string
     ultraRareWordChance?: number
     maxActiveUltraWords?: number
-    words?: string[]
+    words?: Array<string>
     transparent?: boolean
 }
 
@@ -59,11 +59,12 @@ export function MatrixRain({
 
     useEffect(() => {
         const canvas = canvasRef.current
-        if (!canvas) return
+        if (!canvas) {return}
 
         const ctx = canvas.getContext("2d")
-        if (!ctx) return
+        if (!ctx) {return}
 
+        // Cap DPR at 2 to keep glyphs crisp on Retina displays without quadrupling canvas fill cost.
         const dpr = Math.min(window.devicePixelRatio || 1, 2)
         const activeWordSize = wordFontSize ?? fontSize + 5
         let logicalWidth = width || canvas.offsetWidth
@@ -134,6 +135,7 @@ export function MatrixRain({
             }
 
             if (transparent) {
+                // Erase previous frame incrementally via destination-out so the underlying page background stays visible.
                 ctx.globalCompositeOperation = "destination-out"
                 ctx.fillStyle = "rgba(0, 0, 0, 0.06)"
                 ctx.fillRect(0, 0, logicalWidth, logicalHeight)
@@ -154,7 +156,7 @@ export function MatrixRain({
                 const currentWord = activeWords[i]
 
                 if (currentWord) {
-                    // Advance phrase drops at ~0.4x speed (0.6x slower than normal drops)
+                    // Accumulate fractional steps so phrases fall slower than normal rain without altering the main interval.
                     currentWord.progress += wordSpeedFactor
                     if (currentWord.progress >= 1) {
                         currentWord.progress -= 1
