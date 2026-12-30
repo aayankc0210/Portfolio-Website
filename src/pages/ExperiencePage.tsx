@@ -68,7 +68,7 @@ export function ExperiencePage() {
       <div className="relative px-4 py-8 sm:px-7 md:py-16 border-b-2 border-[var(--border-major)] bg-[var(--bg-primary)]/55 space-y-4">
         <Crosshair position="bottom-left" />
         <Crosshair position="bottom-right" />
-        <span className="block font-mono text-xs tracking-[0.12em] uppercase text-[var(--text-secondary)]">
+        <span className="block font-mono text-xs tracking-[0.04em] uppercase text-[var(--text-secondary)]">
           <KineticTextReveal
             text="03 // EXPERIENCE"
             splitBy="characters"
@@ -80,9 +80,9 @@ export function ExperiencePage() {
             maskClassName="pb-0"
           />
         </span>
-        <h1 className="font-sans text-[clamp(1.75rem,7vw,3.5rem)] font-extrabold leading-[1.02] tracking-[-0.03em] uppercase text-[var(--text-primary)]">
+        <h1 className="font-sans text-[clamp(1.75rem,7vw,3.5rem)] font-extrabold leading-[1.02] tracking-[-0.04em] uppercase text-[var(--text-primary)]">
           <KineticTextReveal
-            text="EDUCATION &"
+            text="EDUCATION & TIMELINE"
             splitBy="words"
             direction="up"
             distance={24}
@@ -90,26 +90,7 @@ export function ExperiencePage() {
             delay={0.12}
             blur={false}
             maskClassName="pb-1"
-          />{' '}
-          <span className="inline-flex items-baseline whitespace-nowrap">
-            <KineticTextReveal
-              text="TIMELINE"
-              splitBy="words"
-              direction="up"
-              distance={24}
-              stagger={0.06}
-              delay={0.24}
-              blur={false}
-              maskClassName="pb-1"
-            />
-            <motion.span
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.15, delay: 0.5 }}
-              className="inline-block w-[0.42ch] h-[0.76em] ml-2 bg-[var(--text-primary)] terminal-cursor shrink-0"
-              aria-hidden="true"
-            />
-          </span>
+          />
         </h1>
       </div>
 
@@ -128,10 +109,10 @@ export function ExperiencePage() {
             className="group grid grid-cols-1 md:grid-cols-[200px_1fr] bg-[var(--bg-primary)]/60 hover:bg-[#0C0C0C]/80 transition-colors"
           >
             <div className="px-4 sm:px-7 pt-5 pb-2 md:py-6 md:border-r border-[var(--border-hairline)] flex md:flex-col justify-between md:justify-start gap-2">
-              <span className="font-mono text-xs font-semibold tracking-[0.08em] uppercase text-[var(--text-primary)]">
+              <span className="font-mono text-xs font-semibold tracking-[0.02em] uppercase text-[var(--text-primary)]">
                 {item.period}
               </span>
-              <span className="font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-[var(--text-secondary)]">
+              <span className="font-mono text-[0.6875rem] tracking-[0.03em] uppercase text-[var(--text-secondary)]">
                 {item.code}
               </span>
             </div>
@@ -146,7 +127,7 @@ export function ExperiencePage() {
                     className="w-full h-full object-contain grayscale contrast-125 brightness-110 group-hover:grayscale-0 transition-all duration-200"
                   />
                 ) : (
-                  <span className="font-mono text-[0.625rem] font-semibold tracking-[0.08em] uppercase text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-colors">
+                  <span className="font-mono text-[0.625rem] font-semibold tracking-[0.02em] uppercase text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-colors">
                     {item.monogram}
                   </span>
                 )}
@@ -157,7 +138,7 @@ export function ExperiencePage() {
                   <h2 className="font-sans text-base sm:text-lg font-bold tracking-[-0.02em] uppercase text-[var(--text-primary)]">
                     {item.role}
                   </h2>
-                  <span className="font-mono text-[0.6875rem] tracking-[0.08em] uppercase text-[var(--text-secondary)]">
+                  <span className="font-mono text-[0.6875rem] tracking-[0.02em] uppercase text-[var(--text-secondary)]">
                     {item.organization}
                   </span>
                 </div>
@@ -195,16 +176,12 @@ export function ExperiencePage() {
         className="border-t-2 border-[var(--border-major)] bg-[#080808]/80 px-4 sm:px-7 py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       >
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-[#4ADE80]">
+          <div className="inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.04em] uppercase text-[#4ADE80]">
             <span className="w-1.5 h-1.5 bg-[#22C55E]" aria-hidden="true" />
             <span>EXP-05 // COMPILING</span>
           </div>
-          <p className="font-mono text-sm sm:text-base font-semibold tracking-[0.04em] uppercase text-[var(--text-primary)]">
+          <p className="font-mono text-sm sm:text-base font-semibold tracking-[0.02em] uppercase text-[var(--text-primary)]">
             MORE TO COME. LET ME COOK.
-            <span
-              className="inline-block w-[0.5ch] h-[0.9em] ml-1.5 align-middle bg-[var(--text-primary)] terminal-cursor"
-              aria-hidden="true"
-            />
           </p>
           <p className="font-sans text-xs sm:text-sm text-[var(--text-secondary)]">
             Still early in the journey. More projects, roles, and milestones on
@@ -212,7 +189,7 @@ export function ExperiencePage() {
           </p>
         </div>
 
-        <span className="font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-[var(--text-secondary)] shrink-0">
+        <span className="font-mono text-[0.6875rem] tracking-[0.04em] uppercase text-[var(--text-secondary)] shrink-0">
           STATUS: IN PROGRESS
         </span>
       </motion.div>

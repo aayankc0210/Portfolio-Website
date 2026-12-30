@@ -50,7 +50,7 @@ export function Header({ rainEnabled, onSetRain }: HeaderProps) {
           onClick={() => setMobileMenuOpen(false)}
           className="group flex flex-col gap-0.5 min-w-0 md:w-fit md:justify-self-start"
         >
-          <span className="font-mono text-xs sm:text-[0.8125rem] font-semibold tracking-[0.06em] sm:tracking-[0.08em] uppercase text-[var(--text-primary)] transition-opacity group-hover:opacity-80">
+          <span className="font-mono text-xs sm:text-[0.8125rem] font-semibold tracking-[0.015em] sm:tracking-[0.02em] uppercase text-[var(--text-primary)] transition-opacity group-hover:opacity-80">
             <KineticTextReveal
               text="CS STUDENT // DEV PORTFOLIO"
               splitBy="words"
@@ -62,7 +62,7 @@ export function Header({ rainEnabled, onSetRain }: HeaderProps) {
               maskClassName="pb-0"
             />
           </span>
-          <span className="font-mono text-[0.65rem] sm:text-[0.6875rem] font-normal tracking-[0.12em] uppercase text-[var(--text-secondary)]">
+          <span className="font-mono text-[0.65rem] sm:text-[0.6875rem] font-normal tracking-[0.04em] uppercase text-[var(--text-secondary)]">
             <KineticTextReveal
               text="INDEX v1.0"
               splitBy="characters"
@@ -83,7 +83,7 @@ export function Header({ rainEnabled, onSetRain }: HeaderProps) {
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-sidebar"
           aria-label="Open navigation menu"
-          className="md:hidden inline-flex items-center gap-1.5 px-2.5 py-2 border border-[var(--border-major)] bg-[#060606] font-mono text-[0.6875rem] font-medium tracking-[0.1em] uppercase text-[var(--text-primary)] active:bg-[#1A1A18] transition-colors cursor-pointer shrink-0"
+          className="md:hidden inline-flex items-center gap-1.5 px-2.5 py-2 border border-[var(--border-major)] bg-[#060606] font-mono text-[0.6875rem] font-medium tracking-[0.03em] uppercase text-[var(--text-primary)] active:bg-[#1A1A18] transition-colors cursor-pointer shrink-0"
         >
           <Menu className="w-4 h-4" aria-hidden="true" />
           <span>MENU</span>
@@ -95,7 +95,7 @@ export function Header({ rainEnabled, onSetRain }: HeaderProps) {
           role="group"
           aria-label="Background mode switch"
         >
-          <span className="font-mono text-[0.625rem] tracking-[0.14em] uppercase text-[var(--text-secondary)]">
+          <span className="font-mono text-[0.625rem] tracking-[0.05em] uppercase text-[var(--text-secondary)]">
             BG
           </span>
           <div className="inline-flex border border-[#4A4A46] bg-[#060606] p-[2px]">
@@ -103,7 +103,7 @@ export function Header({ rainEnabled, onSetRain }: HeaderProps) {
               type="button"
               onClick={() => onSetRain(true)}
               aria-pressed={rainEnabled}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-[0.6875rem] tracking-[0.08em] uppercase border-b-2 transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-[0.6875rem] tracking-[0.02em] uppercase border-b-2 transition-colors cursor-pointer ${
                 rainEnabled
                   ? 'bg-[#1A1A18] text-[var(--text-primary)] font-semibold border-[#3B82F6]'
                   : 'bg-transparent text-[var(--text-secondary)] border-transparent hover:text-[var(--text-primary)]'
@@ -117,7 +117,7 @@ export function Header({ rainEnabled, onSetRain }: HeaderProps) {
               type="button"
               onClick={() => onSetRain(false)}
               aria-pressed={!rainEnabled}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-[0.6875rem] tracking-[0.08em] uppercase border-b-2 transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-[0.6875rem] tracking-[0.02em] uppercase border-b-2 transition-colors cursor-pointer ${
                 !rainEnabled
                   ? 'bg-[#1A1A18] text-[var(--text-primary)] font-semibold border-[#3B82F6]'
                   : 'bg-transparent text-[var(--text-secondary)] border-transparent hover:text-[var(--text-primary)]'
@@ -140,7 +140,7 @@ export function Header({ rainEnabled, onSetRain }: HeaderProps) {
               to={item.to}
               end={item.to === '/'}
               className={({ isActive }) =>
-                `inline-flex items-center gap-1 font-mono text-xs font-medium tracking-[0.08em] uppercase py-1 border-b transition-colors duration-150 focus-visible:outline-none ${
+                `inline-flex items-center gap-1 font-mono text-[0.8125rem] font-medium tracking-[0.02em] uppercase py-1 border-b transition-colors duration-150 ${
                   isActive
                     ? 'text-[var(--text-primary)] border-[var(--text-primary)]'
                     : 'text-[var(--text-secondary)] border-transparent hover:text-[var(--text-primary)] hover:border-[var(--text-primary)]'
@@ -192,14 +192,14 @@ export function Header({ rainEnabled, onSetRain }: HeaderProps) {
               <div>
                 {/* Sidebar Header */}
                 <div className="flex items-center justify-between px-5 py-4 border-b-2 border-[var(--border-major)] bg-[#0A0A0A]">
-                  <span className="font-mono text-xs font-semibold tracking-[0.12em] uppercase text-[var(--text-primary)]">
+                  <span className="font-mono text-xs font-semibold tracking-[0.04em] uppercase text-[var(--text-primary)]">
                     NAV // INDEX
                   </span>
                   <button
                     type="button"
                     onClick={() => setMobileMenuOpen(false)}
                     aria-label="Close navigation menu"
-                    className="inline-flex items-center gap-1 px-2 py-1 border border-[var(--border-hairline)] font-mono text-[0.65rem] tracking-[0.1em] uppercase text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--text-primary)] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2 py-1 border border-[var(--border-hairline)] font-mono text-[0.65rem] tracking-[0.03em] uppercase text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--text-primary)] transition-colors cursor-pointer"
                   >
                     <span>CLOSE</span>
                     <X className="w-3.5 h-3.5" aria-hidden="true" />
@@ -218,7 +218,7 @@ export function Header({ rainEnabled, onSetRain }: HeaderProps) {
                       end={item.to === '/'}
                       onClick={() => setMobileMenuOpen(false)}
                       className={({ isActive }) =>
-                        `block px-5 py-4 font-mono text-xs tracking-[0.1em] uppercase transition-colors ${
+                        `block px-5 py-4 font-mono text-xs tracking-[0.03em] uppercase transition-colors ${
                           isActive
                             ? 'bg-[#121210] text-[var(--text-primary)] font-semibold border-l-2 border-l-[#3B82F6]'
                             : 'text-[var(--text-secondary)] hover:bg-[#0D0D0D] hover:text-[var(--text-primary)]'
@@ -232,7 +232,7 @@ export function Header({ rainEnabled, onSetRain }: HeaderProps) {
 
                 {/* Mobile Background Mode Toggle */}
                 <div className="p-5 space-y-3 border-b border-[var(--border-hairline)]">
-                  <div className="font-mono text-[0.65rem] tracking-[0.14em] uppercase text-[var(--text-secondary)]">
+                  <div className="font-mono text-[0.65rem] tracking-[0.05em] uppercase text-[var(--text-secondary)]">
                     BACKGROUND MODE
                   </div>
                   <div className="grid grid-cols-2 border border-[#4A4A46] bg-[#040404] p-[2px]">
@@ -240,7 +240,7 @@ export function Header({ rainEnabled, onSetRain }: HeaderProps) {
                       type="button"
                       onClick={() => onSetRain(true)}
                       aria-pressed={rainEnabled}
-                      className={`inline-flex items-center justify-center gap-1.5 py-2 font-mono text-[0.6875rem] tracking-[0.08em] uppercase border-b-2 transition-colors cursor-pointer ${
+                      className={`inline-flex items-center justify-center gap-1.5 py-2 font-mono text-[0.6875rem] tracking-[0.02em] uppercase border-b-2 transition-colors cursor-pointer ${
                         rainEnabled
                           ? 'bg-[#1A1A18] text-[var(--text-primary)] font-semibold border-[#3B82F6]'
                           : 'bg-transparent text-[var(--text-secondary)] border-transparent'
@@ -254,7 +254,7 @@ export function Header({ rainEnabled, onSetRain }: HeaderProps) {
                       type="button"
                       onClick={() => onSetRain(false)}
                       aria-pressed={!rainEnabled}
-                      className={`inline-flex items-center justify-center gap-1.5 py-2 font-mono text-[0.6875rem] tracking-[0.08em] uppercase border-b-2 transition-colors cursor-pointer ${
+                      className={`inline-flex items-center justify-center gap-1.5 py-2 font-mono text-[0.6875rem] tracking-[0.02em] uppercase border-b-2 transition-colors cursor-pointer ${
                         !rainEnabled
                           ? 'bg-[#1A1A18] text-[var(--text-primary)] font-semibold border-[#3B82F6]'
                           : 'bg-transparent text-[var(--text-secondary)] border-transparent'
@@ -268,7 +268,7 @@ export function Header({ rainEnabled, onSetRain }: HeaderProps) {
               </div>
 
               {/* Sidebar Footer */}
-              <div className="px-5 py-3.5 border-t border-[var(--border-hairline)] bg-[#0A0A0A] flex items-center justify-between font-mono text-[0.625rem] tracking-[0.12em] uppercase text-[var(--text-secondary)]">
+              <div className="px-5 py-3.5 border-t border-[var(--border-hairline)] bg-[#0A0A0A] flex items-center justify-between font-mono text-[0.625rem] tracking-[0.04em] uppercase text-[var(--text-secondary)]">
                 <span>AAYAN K.C.</span>
                 <span>KU // KTM</span>
               </div>

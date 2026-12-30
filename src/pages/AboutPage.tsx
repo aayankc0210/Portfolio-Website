@@ -125,7 +125,7 @@ export function AboutPage() {
         <Crosshair position="bottom-right" />
 
         <div className="px-4 py-8 sm:px-7 md:py-16 border-b-2 md:border-b-0 md:border-r-2 border-[var(--border-major)] bg-[var(--bg-primary)]/45 space-y-4 sm:space-y-5 flex flex-col justify-center">
-          <span className="block font-mono text-xs tracking-[0.12em] uppercase text-[var(--text-secondary)]">
+          <span className="block font-mono text-xs tracking-[0.04em] uppercase text-[var(--text-secondary)]">
             <KineticTextReveal
               text="02 // ABOUT ME"
               splitBy="characters"
@@ -137,9 +137,9 @@ export function AboutPage() {
               maskClassName="pb-0"
             />
           </span>
-          <h1 className="font-sans text-[clamp(1.75rem,7vw,3.5rem)] font-extrabold leading-[1.02] tracking-[-0.03em] uppercase text-[var(--text-primary)]">
+          <h1 className="font-sans text-[clamp(1.75rem,7vw,3.5rem)] font-extrabold leading-[1.02] tracking-[-0.04em] uppercase text-[var(--text-primary)]">
             <KineticTextReveal
-              text="ENGINEERING STUDENT, BUILDER &"
+              text="ENGINEERING STUDENT, BUILDER & PROBLEM SOLVER"
               splitBy="words"
               direction="up"
               distance={24}
@@ -147,38 +147,7 @@ export function AboutPage() {
               delay={0.12}
               blur={false}
               maskClassName="pb-1"
-            />{' '}
-            <span className="inline-flex flex-wrap sm:flex-nowrap items-baseline">
-              <KineticTextReveal
-                text="PROBLEM"
-                splitBy="words"
-                direction="up"
-                distance={24}
-                stagger={0.06}
-                delay={0.34}
-                blur={false}
-                maskClassName="pb-1"
-              />{' '}
-              <span className="inline-flex items-baseline whitespace-nowrap ml-[0.28em]">
-                <KineticTextReveal
-                  text="SOLVER"
-                  splitBy="words"
-                  direction="up"
-                  distance={24}
-                  stagger={0.06}
-                  delay={0.4}
-                  blur={false}
-                  maskClassName="pb-1"
-                />
-                <motion.span
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.15, delay: 0.65 }}
-                  className="inline-block w-[0.42ch] h-[0.76em] ml-2 bg-[var(--text-primary)] terminal-cursor shrink-0"
-                  aria-hidden="true"
-                />
-              </span>
-            </span>
+            />
           </h1>
           <motion.p
             initial={{ opacity: 0, y: 10 }}
@@ -212,7 +181,7 @@ export function AboutPage() {
             transition={{ duration: 0.4, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="w-full border border-[var(--border-hairline)] bg-[var(--bg-primary)]/75"
           >
-            <div className="flex items-center justify-between px-3.5 py-2 border-b border-[var(--border-hairline)] bg-[#080808]/80 font-mono text-[0.625rem] tracking-[0.12em] uppercase">
+            <div className="flex items-center justify-between px-3.5 py-2 border-b border-[var(--border-hairline)] bg-[#080808]/80 font-mono text-[0.625rem] tracking-[0.04em] uppercase">
               <span className="text-[var(--text-primary)] font-semibold">
                 DAILY DRIVER // RIG
               </span>
@@ -234,7 +203,7 @@ export function AboutPage() {
               {SETUP_ROWS.map((row) => (
                 <div
                   key={row.key}
-                  className="grid grid-cols-[74px_1fr] items-baseline gap-2 px-3.5 py-2 border-b last:border-b-0 border-[var(--border-hairline)] font-mono text-[0.625rem] sm:text-[0.6875rem] tracking-[0.04em] sm:tracking-[0.06em] uppercase transition-colors hover:bg-[#0D0D0D]/85"
+                  className="grid grid-cols-[74px_1fr] items-baseline gap-2 px-3.5 py-2 border-b last:border-b-0 border-[var(--border-hairline)] font-mono text-[0.625rem] sm:text-[0.6875rem] tracking-[0.04em] sm:tracking-[0.015em] uppercase transition-colors hover:bg-[#0D0D0D]/85"
                 >
                   <dt className="text-[var(--text-secondary)]">
                     {row.key}
@@ -257,7 +226,7 @@ export function AboutPage() {
             {PROFILE_ROWS.map((row) => (
               <div
                 key={row.key}
-                className="grid grid-cols-[90px_1fr] items-baseline gap-2 px-3.5 py-2.5 border-b last:border-b-0 border-[var(--border-hairline)] font-mono text-[0.625rem] sm:text-[0.6875rem] tracking-[0.06em] sm:tracking-[0.08em] uppercase transition-colors hover:bg-[#0D0D0D]/85"
+                className="grid grid-cols-[90px_1fr] items-baseline gap-2 px-3.5 py-2.5 border-b last:border-b-0 border-[var(--border-hairline)] font-mono text-[0.625rem] sm:text-[0.6875rem] tracking-[0.015em] sm:tracking-[0.02em] uppercase transition-colors hover:bg-[#0D0D0D]/85"
               >
                 <dt className="text-[var(--text-secondary)]">
                   {row.key}
@@ -277,7 +246,7 @@ export function AboutPage() {
         <Crosshair position="bottom-right" />
 
         <div className="flex items-center justify-between px-5 sm:px-7 py-4 border-b border-[var(--border-hairline)] bg-[#080808]/75">
-          <h2 className="font-mono text-xs font-semibold tracking-[0.1em] uppercase text-[var(--text-primary)]">
+          <h2 className="font-mono text-xs font-semibold tracking-[0.03em] uppercase text-[var(--text-primary)]">
             <KineticTextReveal
               text="AREAS OF INTEREST"
               splitBy="words"
@@ -289,7 +258,7 @@ export function AboutPage() {
               maskClassName="pb-0"
             />
           </h2>
-          <span className="font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-[var(--text-secondary)]">
+          <span className="font-mono text-[0.6875rem] tracking-[0.03em] uppercase text-[var(--text-secondary)]">
             [03]
           </span>
         </div>
@@ -309,7 +278,7 @@ export function AboutPage() {
                 }}
                 className="p-5 sm:p-6 border-r border-b border-[var(--border-hairline)] bg-[var(--bg-primary)]/50 hover:bg-[#0C0C0C]/80 transition-colors space-y-3"
               >
-                <div className="flex items-center justify-between font-mono text-xs tracking-[0.08em] uppercase">
+                <div className="flex items-center justify-between font-mono text-xs tracking-[0.02em] uppercase">
                   <span className="text-[var(--text-primary)] font-semibold">
                     {area.title}
                   </span>
@@ -329,7 +298,7 @@ export function AboutPage() {
       {/* Socials & Contact Links (3x2 grid) */}
       <section>
         <div className="flex items-center justify-between px-5 sm:px-7 py-4 border-b border-[var(--border-hairline)] bg-[#080808]/75">
-          <h2 className="font-mono text-xs font-semibold tracking-[0.1em] uppercase text-[var(--text-primary)]">
+          <h2 className="font-mono text-xs font-semibold tracking-[0.03em] uppercase text-[var(--text-primary)]">
             <KineticTextReveal
               text="SOCIALS & DIRECT CONTACT"
               splitBy="words"
@@ -341,7 +310,7 @@ export function AboutPage() {
               maskClassName="pb-0"
             />
           </h2>
-          <span className="font-mono text-[0.6875rem] tracking-[0.1em] uppercase text-[var(--text-secondary)]">
+          <span className="font-mono text-[0.6875rem] tracking-[0.03em] uppercase text-[var(--text-secondary)]">
             [06 LINKS]
           </span>
         </div>
@@ -368,7 +337,7 @@ export function AboutPage() {
                     {link.icon}
                   </span>
                   <div className="space-y-0.5 min-w-0">
-                    <div className="font-mono text-xs font-semibold tracking-[0.1em] uppercase text-[var(--text-primary)] group-hover:text-[var(--bg-primary)]">
+                    <div className="font-mono text-xs font-semibold tracking-[0.03em] uppercase text-[var(--text-primary)] group-hover:text-[var(--bg-primary)]">
                       {link.label}
                     </div>
                     <div className="font-mono text-[0.6875rem] tracking-[0.04em] text-[var(--text-secondary)] group-hover:text-[var(--bg-primary)]/80 truncate">

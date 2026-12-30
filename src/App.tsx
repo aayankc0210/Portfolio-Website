@@ -1,13 +1,41 @@
 import { motion } from 'framer-motion';
 import { useEffect, useMemo, useState } from 'react';
-import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import {
+  HashRouter,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+} from 'react-router-dom';
+import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { RainHintToast } from '@/components/RainHintToast';
 import { MatrixRain } from '@/components/ui/matrix-rain';
+import { markInitialBootComplete } from '@/lib/bootState';
 import { AboutPage } from '@/pages/AboutPage';
 import { ExperiencePage } from '@/pages/ExperiencePage';
 import { HomePage } from '@/pages/HomePage';
 import { ProjectDetailPage } from '@/pages/ProjectDetailPage';
+
+function RouteLifecycle() {
+  const { pathname } = useLocation();
+
+  // Reset scroll to top on every route switch so detail/subpages never open partway down.
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname]);
+
+  // Mark cold boot complete once the user leaves the initial route or after the opening reveal finishes.
+  useEffect(() => {
+    const timer = window.setTimeout(markInitialBootComplete, 1200);
+    return () => {
+      window.clearTimeout(timer);
+      markInitialBootComplete();
+    };
+  }, [pathname]);
+
+  return null;
+}
 
 const RAIN_HINT_SEEN_KEY = 'portfolio_rain_hint_seen';
 const RAIN_ENABLED_KEY = 'portfolio_rain_enabled';
@@ -106,6 +134,7 @@ export function App() {
   return (
     // HashRouter avoids 404s on direct subpage refreshes when hosted statically on GitHub Pages.
     <HashRouter>
+      <RouteLifecycle />
       <div
         className={`relative min-h-screen overflow-x-clip transition-colors duration-300 ${
           rainEnabled ? 'bg-[var(--bg-primary)]' : 'draftboard-bg'
@@ -157,6 +186,7 @@ export function App() {
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>
+          <Footer />
         </motion.div>
 
         {/* First-Visit Background Toggle Popout */}

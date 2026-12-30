@@ -39,7 +39,7 @@ export function RainHintToast({
           className="fixed bottom-5 right-5 z-50 w-[calc(100vw-2.5rem)] max-w-sm border border-[var(--border-major)] border-l-2 border-l-[#3B82F6] bg-[#080808]/95 overflow-hidden"
         >
           <div className="flex items-center justify-between px-4 py-2.5 border-b border-[var(--border-hairline)] bg-[#0C0C0C]">
-            <span className="font-mono text-[0.6875rem] font-semibold tracking-[0.12em] uppercase text-[var(--text-primary)]">
+            <span className="font-mono text-[0.6875rem] font-semibold tracking-[0.04em] uppercase text-[var(--text-primary)]">
               DISPLAY TIP // BACKGROUND
             </span>
             <button
@@ -62,7 +62,7 @@ export function RainHintToast({
               <button
                 type="button"
                 onClick={onSwitchToGrid}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-primary)] font-mono text-[0.6875rem] font-semibold tracking-[0.08em] uppercase hover:bg-transparent hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-primary)] font-mono text-[0.6875rem] font-semibold tracking-[0.02em] uppercase hover:bg-transparent hover:text-[var(--text-primary)] transition-colors cursor-pointer"
               >
                 <Grid2x2 className="w-3 h-3" aria-hidden="true" />
                 <span>SWITCH TO GRID</span>
@@ -71,7 +71,7 @@ export function RainHintToast({
               <button
                 type="button"
                 onClick={onDismiss}
-                className="px-3 py-1.5 border border-[var(--border-hairline)] font-mono text-[0.6875rem] font-medium tracking-[0.08em] uppercase text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                className="px-3 py-1.5 border border-[var(--border-hairline)] font-mono text-[0.6875rem] font-medium tracking-[0.02em] uppercase text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
               >
                 KEEP MATRIX
               </button>

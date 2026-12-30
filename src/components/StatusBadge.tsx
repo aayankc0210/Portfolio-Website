@@ -28,7 +28,7 @@ export function StatusBadge({ status, prefix }: StatusBadgeProps) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2 py-0.5 border font-mono text-[0.625rem] font-medium tracking-[0.1em] uppercase ${styles.wrapper}`}
+      className={`inline-flex items-center gap-1.5 px-2 py-0.5 border font-mono text-[0.625rem] font-medium tracking-[0.03em] uppercase ${styles.wrapper}`}
     >
       <span className={`w-1.5 h-1.5 shrink-0 ${styles.dot}`} aria-hidden="true" />
       <span>{prefix ? `${prefix}: ${status}` : status}</span>
